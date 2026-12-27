@@ -86,6 +86,13 @@ Edit `.env` and set a unique development secret and database password.
 
 Do not commit `.env`.
 
+### Background worker, Google sign-in and monitoring
+
+- Apply the new migration: `flask --app wsgi db upgrade` (from `backend/`).
+- Run the worker beside the API: `flask --app wsgi worker`. `/api/summary` is only updated while it runs.
+- For Google sign-in, create an OAuth web client, add the redirect URI
+  `http://localhost:5000/api/auth/google/callback`, and set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`.
+
 ### 2. Start PostgreSQL and Redis
 
 ```bash

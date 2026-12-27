@@ -26,23 +26,20 @@ export default function LoginPage() {
         <h1 className="mt-10 text-3xl font-bold">Welcome back</h1>
 
         <p className="mt-4 leading-7 text-slate-400">
-          Secure account authentication is currently under development.
-          Login is not yet available.
+          Sign in with your Google account. Email and password sign-in
+          is not yet available on this page.
         </p>
 
-        <div className="mt-8 rounded-xl border border-[#19B78A]/20 bg-[#19B78A]/10 p-4">
-          <p className="text-sm font-semibold text-[#42D9AE]">
-            Authentication coming soon
-          </p>
-          <p className="mt-2 text-sm leading-6 text-slate-400">
-            We are building the authentication and account security
-            foundations before accepting personal financial information.
-          </p>
-        </div>
+        <a
+          href={`${process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000"}/api/auth/google/login`}
+          className="mt-8 block rounded-xl border border-white/20 px-6 py-4 text-center font-semibold"
+        >
+          Continue with Google
+        </a>
 
         <Link
           href="/"
-          className="mt-8 block rounded-xl bg-[#19B78A] px-6 py-4 text-center font-semibold text-[#071521] transition hover:bg-[#28d4a4]"
+          className="mt-4 block rounded-xl bg-[#19B78A] px-6 py-4 text-center font-semibold text-[#071521] transition hover:bg-[#28d4a4]"
         >
           Back to home
         </Link>

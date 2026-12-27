@@ -17,6 +17,7 @@ class User(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     email = db.Column(db.String(255), nullable=False, unique=True, index=True)
     password_hash = db.Column(db.String(512), nullable=False)
+    google_sub = db.Column(db.String(255), unique=True)
     created_at = db.Column(db.DateTime(timezone=True), nullable=False, default=utcnow)
     updated_at = db.Column(
         db.DateTime(timezone=True), nullable=False, default=utcnow, onupdate=utcnow
@@ -241,6 +242,28 @@ class PortfolioHolding(db.Model):
             "currency": self.currency,
             "purchased_at": self.purchased_at.isoformat(),
         }
+
+
+class AccountSummary(db.Model):
+    __tablename__ = "account_summaries"
+
+    account_id = db.Column(db.Integer, db.ForeignKey("accounts.id"), primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=False, index=True)
+    balance = db.Column(db.Numeric(20, 4), nullable=False)
+    income = db.Column(db.Numeric(20, 4), nullable=False)
+    expense = db.Column(db.Numeric(20, 4), nullable=False)
+    updated_at = db.Column(db.DateTime(timezone=True), nullable=False, default=utcnow)
+
+
+class OutboxEvent(db.Model):
+    __tablename__ = "outbox_events"
+
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=False)
+    account_id = db.Column(db.Integer, db.ForeignKey("accounts.id"), nullable=False)
+    attempts = db.Column(db.Integer, nullable=False, default=0)
+    available_at = db.Column(db.DateTime(timezone=True), nullable=False, default=utcnow)
+    processed_at = db.Column(db.DateTime(timezone=True), index=True)
 
 
 # Ledger rows are audit records: corrections must be represented by new entries.
