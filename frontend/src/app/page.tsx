@@ -101,7 +101,7 @@ export default function Home() {
             </a>
           </div>
 
-          <div className="mt-12 flex flex-wrap gap-6 text-sm text-slate-500">
+          <div className="mt-12 flex flex-wrap gap-6 text-sm text-slate-400">
             <span>✦ Financial clarity</span>
             <span>✦ Smarter decisions</span>
             <span>✦ Global vision</span>
@@ -152,14 +152,14 @@ export default function Home() {
               <div className="rounded-2xl border border-white/5 bg-[#091B29] p-5">
                 <p className="text-sm text-slate-400">Investments</p>
                 <p className="mt-3 text-2xl font-semibold">$18,500</p>
-                <p className="mt-2 text-xs text-slate-500">
+                <p className="mt-2 text-xs text-slate-400">
                   Illustrative allocation
                 </p>
               </div>
               <div className="rounded-2xl border border-white/5 bg-[#091B29] p-5">
                 <p className="text-sm text-slate-400">Savings</p>
                 <p className="mt-3 text-2xl font-semibold">$6,350</p>
-                <p className="mt-2 text-xs text-slate-500">
+                <p className="mt-2 text-xs text-slate-400">
                   Illustrative allocation
                 </p>
               </div>
@@ -230,7 +230,7 @@ export default function Home() {
             secure account management and financial-data protection are being
             developed before real user financial information is accepted.
           </p>
-          <p className="mt-4 max-w-3xl text-sm leading-7 text-slate-500">
+          <p className="mt-4 max-w-3xl text-sm leading-7 text-slate-400">
             Do not submit banking credentials or sensitive financial
             information through this demonstration website.
           </p>
@@ -238,7 +238,7 @@ export default function Home() {
       </section>
 
       <footer className="border-t border-white/10 px-6 py-10 lg:px-10">
-        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-5 text-sm text-slate-500 md:flex-row">
+        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-5 text-sm text-slate-400 md:flex-row">
           <p>© 2026 ShellFinance.</p>
           <p>Built for a more financially informed world.</p>
         </div>
