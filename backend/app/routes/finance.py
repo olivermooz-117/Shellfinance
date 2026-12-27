@@ -1,3 +1,4 @@
+import json
 from datetime import date, datetime, timezone
 from decimal import Decimal, InvalidOperation
 
@@ -8,6 +9,7 @@ from sqlalchemy import func
 from app.extensions import db
 from app.models import (
     Account,
+    AccountSummary,
     Budget,
     FinancialTransaction,
     Goal,
@@ -15,6 +17,7 @@ from app.models import (
     Portfolio,
     PortfolioHolding,
 )
+from app.redis_tools import safely
 
 finance_bp = Blueprint("finance", __name__, url_prefix="/api")
 
@@ -55,6 +58,42 @@ def account_balance(account):
         user_id=user_id(), account_id=account.id
     ).scalar()
     return Decimal(str(total))
+
+
+@finance_bp.get("/summary")
+@jwt_required()
+def summary():
+    """Totals maintained by the worker, so they can lag a new transaction briefly."""
+    uid = user_id()
+    # The worker bumps the version, so a slow request cannot re-cache old totals.
+    version = safely(lambda r: r.get(f"summary-version:{uid}") or "0")
+    key = f"summary:{uid}:{version}"
+    cached = safely(lambda r: r.get(key))
+    if cached:
+        return jsonify(json.loads(cached)), 200, {"X-Cache": "HIT"}
+
+    rows = db.session.query(Account, AccountSummary).outerjoin(
+        AccountSummary, AccountSummary.account_id == Account.id
+    ).filter(Account.user_id == uid).order_by(Account.id).all()
+    accounts, totals = [], {}
+    for account, row in rows:
+        values = {
+            name: getattr(row, name) if row else Decimal("0.0000")
+            for name in ("balance", "income", "expense")
+        }
+        total = totals.setdefault(account.currency, dict.fromkeys(values, Decimal("0")))
+        for name, value in values.items():
+            total[name] += value
+        accounts.append({"id": account.id, "name": account.name, "currency": account.currency,
+                         **{k: str(v) for k, v in values.items()}})
+    body = {
+        "success": True,
+        "accounts": accounts,
+        "totals": {c: {k: str(v) for k, v in t.items()} for c, t in totals.items()},
+    }
+    if version is not None:
+        safely(lambda r: r.set(key, json.dumps(body), ex=60))
+    return jsonify(body), 200, {"X-Cache": "MISS"}
 
 
 @finance_bp.get("/accounts")

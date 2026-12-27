@@ -16,6 +16,12 @@ class Config:
     SQLALCHEMY_TRACK_MODIFICATIONS = False
 
     JSON_SORT_KEYS = False
+    REDIS_URL = os.getenv("REDIS_URL")
+    GOOGLE_CLIENT_ID = os.getenv("GOOGLE_CLIENT_ID")
+    GOOGLE_CLIENT_SECRET = os.getenv("GOOGLE_CLIENT_SECRET")
+    FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:3000")
+    # Number of reverse proxies in front of the app (1 behind an AWS load balancer).
+    TRUSTED_PROXIES = int(os.getenv("TRUSTED_PROXIES", "0"))
     MAX_CONTENT_LENGTH = 2 * 1024 * 1024
 
     JWT_SECRET_KEY = os.getenv("JWT_SECRET_KEY") or SECRET_KEY
@@ -39,3 +45,4 @@ class DevelopmentConfig(Config):
 
 class ProductionConfig(Config):
     DEBUG = False
+    SESSION_COOKIE_SECURE = True
